@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captain America | Rifa Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    color: white;
+    background:
+        radial-gradient(circle at top, #245da0, transparent 50%),
+        linear-gradient(135deg, #050d20, #102e58, #071426);
+}
+
+body::before {
+    content: "✦       ★          ✦       ★";
+    position: fixed;
+    top: 10%;
+    left: 5%;
+    font-size: 30px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 30px;
+    pointer-events: none;
+}
+
+/* CONTAINER */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 28px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(7,20,43,0.92);
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 35px rgba(0,110,255,0.35);
+    backdrop-filter: blur(15px);
+    animation: muncul 0.5s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CLOSE BUTTON */
+
+.close {
+    position: absolute;
+    right: 17px;
+    top: 15px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #c62828;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close:hover {
+    background: #ff3333;
+    transform: rotate(90deg);
+}
+
+/* SHIELD */
+
+.shield {
+    width: 105px;
+    height: 105px;
+    margin: 5px auto 20px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        #d92736 0px,
+        #d92736 12px,
+        #eeeeee 13px,
+        #eeeeee 24px,
+        #d92736 25px,
+        #d92736 36px,
+        #eeeeee 37px,
+        #eeeeee 47px,
+        #1459a5 48px,
+        #1459a5 60px
+    );
+    border: 4px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 25px rgba(255,255,255,.3);
+}
+
+.shield span {
+    color: white;
+    font-size: 35px;
+    text-shadow: 0 2px 5px black;
+}
+
+/* HEADING */
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: #e53945;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #c5d8f3;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+/* INPUT LOGIN */
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #dce9ff;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #41699f;
+    border-radius: 10px;
+    background: #0c2344;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #91a9c9;
+}
+
+input:focus {
+    border-color: #e53946;
+    box-shadow: 0 0 12px #e5394640;
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    padding-right: 100px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: #a9c9f4;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.toggle-password:hover {
+    color: white;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#a91e2c,#e23c45);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255,50,50,.3);
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+/* MENU PORTFOLIO */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 17px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    background: linear-gradient(110deg,#174f9a,#087bd5);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    transition: .3s;
+}
+
+.menu a:nth-child(2) {
+    background: linear-gradient(110deg,#a91e2c,#e23c45);
+}
+
+.menu a:nth-child(3) {
+    background: linear-gradient(110deg,#174f9a,#087bd5);
+}
+
+.menu a:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0,150,255,.4);
+    border-color: white;
+}
+
+.menu a small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 6px;
+    color: #e1eaff;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #9bb5d6;
+    letter-spacing: 1px;
+}
+
+.star {
+    color: #e7eefa;
+    font-size: 18px;
+    margin: 0 5px;
+}
+
+/* HALAMAN PORTFOLIO AWALNYA TERSEMBUNYI */
+
+#portfolio {
+    display: none;
+}
+
+/* HALAMAN KELUAR */
+
+#exitPage {
+    display: none;
+}
+
+.exit-title {
+    font-size: 25px;
+    color: #e53945;
+    margin: 15px 0;
+}
+
+.exit-text {
+    color: #c5d8f3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.exit-btn {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #174f9a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.exit-btn:hover {
+    background: #087bd5;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+
+<div class="container" id="login">
+
+    <button class="close"
+        onclick="keluarLogin()"
+        title="Keluar">×</button>
+
+    <div class="shield">
+        <span>★</span>
+    </div>
+
+    <h1>CAPTAIN <span>AMERICA</span></h1>
+
+    <p class="subtitle">
+        WELCOME SOLDIER<br>
+        Silakan login untuk melanjutkan.
+    </p>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan username"
+                required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    onclick="togglePasswordVisibility()"
+                >LIHAT</button>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn">
+            LOGIN
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <div class="footer">
+        ★ STAND FOR FREEDOM ★
+    </div>
+
+</div>
+
+
+<!-- HALAMAN PORTFOLIO -->
+
+<div class="container" id="portfolio">
+
+    <button class="close"
+        onclick="kembaliLogin()"
+        title="Kembali ke Login">×</button>
+
+    <div class="shield">
+        <span>★</span>
+    </div>
+
+    <h1>CAPTAIN <span>AMERICA</span></h1>
+
+    <p class="subtitle">
+        WELCOME TO MY PORTFOLIO<br>
+        Silakan pilih dokumen yang ingin kamu buka.
+    </p>
+
+    <div class="menu">
+
+        <a href="https://canva.link/b97bgvgrjxsdxl3"
+           target="_blank" rel="noopener noreferrer">
+            ★ CV PPT
+            <small>Curriculum Vitae Presentation</small>
+        </a>
+
+        <a href="https://canva.link/zh770vm8lvk75cb"
+           target="_blank" rel="noopener noreferrer">
+            ★ SURAT LAMARAN KERJA
+            <small>Job Application Letter</small>
+        </a>
+
+        <a href="https://arxdios4-cmyk.github.io/CV-RIFA-XII5/"
+           target="_blank" rel="noopener noreferrer">
+            ★ CV WEB
+            <small>Personal Website</small>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        <span class="star">★</span>
+        CREATED BY RIFA ABDUL MALIK
+        <span class="star">★</span>
+    </div>
+
+</div>
+
+
+<!-- HALAMAN KELUAR -->
+
+<div class="container" id="exitPage">
+
+    <div class="shield">
+        <span>★</span>
+    </div>
+
+    <h1>CAPTAIN <span>AMERICA</span></h1>
+
+    <p class="exit-title">GOOD BYE!</p>
+
+    <p class="exit-text">
+        Kamu telah keluar dari halaman login.
+        <br>
+        Terima kasih telah berkunjung!
+    </p>
+
+</div>
+
+
+<script>
+
+// SISTEM LOGIN
+
+const loginForm = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username === "rifaam" && password === "rifa321") {
+
+        message.textContent = "Login berhasil! Welcome, Captain.";
+        message.style.color = "#8effa0";
+
+        setTimeout(function() {
+
+            document.getElementById("login").style.display = "none";
+            document.getElementById("portfolio").style.display = "block";
+
+        }, 700);
+
+    } else {
+
+        message.textContent = "Username atau password salah!";
+        message.style.color = "#ff7b7b";
+
+    }
+
+});
+
+
+// TAMPILKAN / SEMBUNYIKAN PASSWORD
+
+function togglePasswordVisibility() {
+
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        toggle.textContent = "SEMBUNYIKAN";
+
+    } else {
+
+        password.type = "password";
+        toggle.textContent = "LIHAT";
+
+    }
+
+}
+
+
+// X DI HALAMAN LOGIN = KELUAR
+
+function keluarLogin() {
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("portfolio").style.display = "none";
+    document.getElementById("exitPage").style.display = "block";
+
+}
+
+
+// X DI HALAMAN PORTFOLIO = KEMBALI LOGIN
+
+function kembaliLogin() {
+
+    document.getElementById("portfolio").style.display = "none";
+    document.getElementById("login").style.display = "block";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("password").type = "password";
+    document.getElementById("togglePassword").textContent = "LIHAT";
+
+    message.textContent = "";
+
+}
+
+
+// TOMBOL KEMBALI DARI HALAMAN KELUAR
+
+function kembaliAwal() {
+
+    document.getElementById("exitPage").style.display = "none";
+    document.getElementById("login").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

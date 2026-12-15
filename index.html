@@ -37,8 +37,6 @@ body::before {
     pointer-events: none;
 }
 
-/* CONTAINER */
-
 .container {
     position: relative;
     width: 100%;
@@ -64,7 +62,7 @@ body::before {
     }
 }
 
-/* CLOSE BUTTON */
+/* TOMBOL X */
 
 .close {
     position: absolute;
@@ -122,7 +120,7 @@ body::before {
     text-shadow: 0 2px 5px black;
 }
 
-/* HEADING */
+/* JUDUL */
 
 h1 {
     font-size: 27px;
@@ -291,43 +289,10 @@ input:focus {
     margin: 0 5px;
 }
 
-/* HALAMAN PORTFOLIO AWALNYA TERSEMBUNYI */
+/* PORTFOLIO TERSEMBUNYI */
 
 #portfolio {
     display: none;
-}
-
-/* HALAMAN KELUAR */
-
-#exitPage {
-    display: none;
-}
-
-.exit-title {
-    font-size: 25px;
-    color: #e53945;
-    margin: 15px 0;
-}
-
-.exit-text {
-    color: #c5d8f3;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.exit-btn {
-    margin-top: 25px;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 10px;
-    background: #174f9a;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.exit-btn:hover {
-    background: #087bd5;
 }
 
 @media(max-width: 400px) {
@@ -350,7 +315,7 @@ input:focus {
 
     <button class="close"
         onclick="keluarLogin()"
-        title="Keluar">×</button>
+        title="Kembali ke halaman utama">×</button>
 
     <div class="shield">
         <span>★</span>
@@ -367,31 +332,23 @@ input:focus {
 
         <div class="input-group">
             <label for="username">Username</label>
-            <input
-                type="text"
-                id="username"
-                placeholder="Masukkan username"
-                required
-            >
+            <input type="text" id="username"
+                placeholder="Masukkan username" required>
         </div>
 
         <div class="input-group">
             <label for="password">Password</label>
 
             <div class="password-box">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+                <input type="password" id="password"
+                    placeholder="Masukkan password" required>
 
-                <button
-                    type="button"
+                <button type="button"
                     class="toggle-password"
                     id="togglePassword"
-                    onclick="togglePasswordVisibility()"
-                >LIHAT</button>
+                    onclick="togglePasswordVisibility()">
+                    LIHAT
+                </button>
             </div>
         </div>
 
@@ -460,27 +417,6 @@ input:focus {
 </div>
 
 
-<!-- HALAMAN KELUAR -->
-
-<div class="container" id="exitPage">
-
-    <div class="shield">
-        <span>★</span>
-    </div>
-
-    <h1>CAPTAIN <span>AMERICA</span></h1>
-
-    <p class="exit-title">GOOD BYE!</p>
-
-    <p class="exit-text">
-        Kamu telah keluar dari halaman login.
-        <br>
-        Terima kasih telah berkunjung!
-    </p>
-
-</div>
-
-
 <script>
 
 // SISTEM LOGIN
@@ -501,10 +437,8 @@ loginForm.addEventListener("submit", function(event) {
         message.style.color = "#8effa0";
 
         setTimeout(function() {
-
             document.getElementById("login").style.display = "none";
             document.getElementById("portfolio").style.display = "block";
-
         }, 700);
 
     } else {
@@ -525,32 +459,27 @@ function togglePasswordVisibility() {
     const toggle = document.getElementById("togglePassword");
 
     if (password.type === "password") {
-
         password.type = "text";
         toggle.textContent = "SEMBUNYIKAN";
-
     } else {
-
         password.type = "password";
         toggle.textContent = "LIHAT";
-
     }
 
 }
 
 
-// X DI HALAMAN LOGIN = KELUAR
+// X LOGIN = MENUJU HALAMAN UTAMA
 
 function keluarLogin() {
 
-    document.getElementById("login").style.display = "none";
-    document.getElementById("portfolio").style.display = "none";
-    document.getElementById("exitPage").style.display = "block";
+    // GANTI LINK DI BAWAH INI DENGAN LINK HALAMAN UTAMA KAMU
+    window.location.href = "https://raihanmaulana11.github.io/halamanutama123/";
 
 }
 
 
-// X DI HALAMAN PORTFOLIO = KEMBALI LOGIN
+// X PORTFOLIO = KEMBALI KE LOGIN
 
 function kembaliLogin() {
 
@@ -567,17 +496,8 @@ function kembaliLogin() {
 
 }
 
-
-// TOMBOL KEMBALI DARI HALAMAN KELUAR
-
-function kembaliAwal() {
-
-    document.getElementById("exitPage").style.display = "none";
-    document.getElementById("login").style.display = "block";
-
-}
-
 </script>
 
 </body>
-</html>
+    </html>
+    
